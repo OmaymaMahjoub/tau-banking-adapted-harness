@@ -3,8 +3,8 @@
 Compares every knowledge base document that mentions transfers or escalation,
 plus the policy header, with the versions reviewed when the rules were written.
 
-    python adapted-harness/check_transfer_rules.py           # report, exit 1 if stale
-    python adapted-harness/check_transfer_rules.py --accept  # after reviewing the rules
+    python adapted-harness/maintenance/check_transfer_rules.py           # report, exit 1 if stale
+    python adapted-harness/maintenance/check_transfer_rules.py --accept  # after reviewing the rules
 """
 
 import hashlib
@@ -13,7 +13,7 @@ import re
 import sys
 from pathlib import Path
 
-DOMAIN = Path(__file__).parents[1] / "data/tau2/domains/banking_knowledge"
+DOMAIN = Path(__file__).parents[2] / "data/tau2/domains/banking_knowledge"
 REVIEWED = Path(__file__).with_name("transfer_rules_sources.json")
 PATTERN = re.compile(
     r"transfer_to_human|initial_transfer|incident_transfer|escalat|supervisor"
