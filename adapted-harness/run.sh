@@ -14,8 +14,8 @@ ids=$(cat "adapted-harness/splits/$split.txt")
 [ -f .env ] || { echo "missing .env with ANTHROPIC_API_KEY at the repo root" >&2; exit 1; }
 set -a; . ./.env; set +a
 # shellcheck disable=SC2086
-exec uv run tau2 run --domain banking_knowledge --agent llm_agent \
+exec uv run tau2 run --domain banking_knowledge --agent on_demand_agent \
   --agent-llm claude-sonnet-5-5 --agent-llm-args '{}' \
   --user-llm claude-sonnet-5-5 --user-llm-args '{}' \
-  --retrieval-config terminal_use --num-trials 1 --max-concurrency 4 \
+  --retrieval-config terminal_use_write_on_demand --num-trials 1 --max-concurrency 4 \
   --task-ids $ids --save-to "$name" "$@"

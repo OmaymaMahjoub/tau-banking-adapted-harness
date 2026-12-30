@@ -1,0 +1,222 @@
+{
+  "tools": {
+    "activate_debit_card_8291": [
+      "doc_bank_accounts_bank_accounts_(general)_024"
+    ],
+    "activate_debit_card_8292": [
+      "doc_bank_accounts_bank_accounts_(general)_024"
+    ],
+    "activate_debit_card_8293": [
+      "doc_bank_accounts_bank_accounts_(general)_024"
+    ],
+    "apply_checking_account_credit_5829": [
+      "doc_bank_accounts_bank_accounts_(general)_017"
+    ],
+    "apply_credit_card_account_flag_6147": [
+      "doc_credit_cards_credit_card_account_logistics_003"
+    ],
+    "apply_savings_account_credit_6831": [
+      "doc_bank_accounts_bank_accounts_(general)_043",
+      "doc_bank_accounts_bank_accounts_(general)_044"
+    ],
+    "apply_statement_credit_8472": [
+      "doc_credit_cards_credit_cards_(general)_017"
+    ],
+    "approve_credit_limit_increase_5847": [
+      "doc_credit_cards_credit_card_account_logistics_007"
+    ],
+    "change_debit_card_pin_6285": [
+      "doc_bank_accounts_bank_accounts_(general)_027"
+    ],
+    "clear_debit_card_fraud_alert_4892": [
+      "doc_bank_accounts_bank_accounts_(general)_039"
+    ],
+    "close_bank_account_7392": [
+      "doc_bank_accounts_bank_accounts_(general)_005",
+      "doc_bank_accounts_bank_accounts_(general)_006",
+      "doc_bank_accounts_bank_accounts_(general)_007",
+      "doc_bank_accounts_bank_accounts_(general)_008"
+    ],
+    "close_credit_card_account_7834": [
+      "doc_credit_cards_credit_card_account_logistics_002"
+    ],
+    "close_debit_card_4721": [
+      "doc_bank_accounts_bank_accounts_(general)_025"
+    ],
+    "deny_credit_limit_increase_5848": [
+      "doc_credit_cards_credit_card_account_logistics_007"
+    ],
+    "deposit_check_3847": [
+      "doc_bank_accounts_bank_accounts_(general)_011"
+    ],
+    "emergency_credit_bureau_incident_transfer_1114": [
+      "doc_credit_cards_credit_cards_(general)_012"
+    ],
+    "file_credit_card_transaction_dispute_4829": [
+      "doc_credit_cards_credit_cards_(general)_014"
+    ],
+    "file_debit_card_transaction_dispute_6281": [
+      "doc_bank_accounts_bank_accounts_(general)_031"
+    ],
+    "freeze_debit_card_3892": [
+      "doc_bank_accounts_bank_accounts_(general)_026",
+      "doc_bank_accounts_bank_accounts_(general)_031"
+    ],
+    "get_all_user_accounts_by_user_id_3847": [
+      "doc_bank_accounts_bank_accounts_(general)_009",
+      "doc_bank_accounts_bank_accounts_(general)_043",
+      "doc_bank_accounts_bank_accounts_(general)_044"
+    ],
+    "get_atm_deposit_images_8473": [
+      "doc_bank_accounts_bank_accounts_(general)_033"
+    ],
+    "get_bank_account_transactions_9173": [
+      "doc_bank_accounts_bank_accounts_(general)_018",
+      "doc_bank_accounts_bank_accounts_(general)_031",
+      "doc_bank_accounts_bank_accounts_(general)_043",
+      "doc_bank_accounts_bank_accounts_(general)_044"
+    ],
+    "get_card_last_4_digits": [
+      "doc_credit_cards_credit_cards_(general)_013"
+    ],
+    "get_closure_reason_history_8293": [
+      "doc_credit_cards_credit_card_account_logistics_003"
+    ],
+    "get_credit_limit_increase_history_4829": [
+      "doc_credit_cards_credit_card_account_logistics_007"
+    ],
+    "get_debit_cards_by_account_id_7823": [
+      "doc_bank_accounts_bank_accounts_(general)_028"
+    ],
+    "get_debit_dispute_status_7483": [
+      "doc_bank_accounts_bank_accounts_(general)_035"
+    ],
+    "get_payment_history_6183": [
+      "doc_credit_cards_credit_card_account_logistics_006"
+    ],
+    "get_pending_replacement_orders_5765": [
+      "doc_credit_cards_credit_card_replacements_005"
+    ],
+    "get_referral_link": [
+      "doc_credit_cards_credit_cards_(general)_009"
+    ],
+    "get_user_dispute_history_7291": [
+      "doc_credit_cards_credit_cards_(general)_016"
+    ],
+    "initial_transfer_to_human_agent_0218": [
+      "doc_credit_cards_credit_cards_(general)_010",
+      "doc_credit_cards_credit_cards_(general)_011"
+    ],
+    "initial_transfer_to_human_agent_1822": [
+      "doc_credit_cards_credit_cards_(general)_011"
+    ],
+    "log_credit_card_closure_reason_4521": [
+      "doc_credit_cards_credit_card_account_logistics_003"
+    ],
+    "open_bank_account_4821": [
+      "doc_bank_accounts_bank_accounts_(general)_001",
+      "doc_bank_accounts_bank_accounts_(general)_002",
+      "doc_bank_accounts_bank_accounts_(general)_003",
+      "doc_bank_accounts_bank_accounts_(general)_004"
+    ],
+    "order_debit_card_5739": [
+      "doc_bank_accounts_bank_accounts_(general)_023",
+      "doc_bank_accounts_bank_accounts_(general)_029"
+    ],
+    "order_replacement_credit_card_7291": [
+      "doc_credit_cards_credit_card_replacements_001",
+      "doc_credit_cards_credit_cards_(general)_014"
+    ],
+    "pay_credit_card_from_checking_9182": [
+      "doc_credit_cards_credit_card_account_logistics_009"
+    ],
+    "request_temporary_debit_card_limit_increase_8374": [
+      "doc_bank_accounts_bank_accounts_(general)_040"
+    ],
+    "reset_debit_card_pin_6284": [
+      "doc_bank_accounts_bank_accounts_(general)_027"
+    ],
+    "set_debit_card_recurring_block_7382": [
+      "doc_bank_accounts_bank_accounts_(general)_034"
+    ],
+    "submit_cash_back_dispute_0589": [
+      "doc_credit_cards_credit_cards_(general)_003"
+    ],
+    "submit_credit_limit_increase_request_7392": [
+      "doc_credit_cards_credit_card_account_logistics_007"
+    ],
+    "submit_interest_discrepancy_report_7294": [
+      "doc_bank_accounts_bank_accounts_(general)_043",
+      "doc_bank_accounts_bank_accounts_(general)_044"
+    ],
+    "transfer_funds_between_bank_accounts_7291": [
+      "doc_bank_accounts_bank_accounts_(general)_002",
+      "doc_bank_accounts_bank_accounts_(general)_004",
+      "doc_bank_accounts_bank_accounts_(general)_010"
+    ],
+    "unfreeze_debit_card_3893": [
+      "doc_bank_accounts_bank_accounts_(general)_026"
+    ],
+    "update_transaction_rewards_3847": [
+      "doc_credit_cards_credit_cards_(general)_004"
+    ]
+  },
+  "sources": {
+    "doc_bank_accounts_bank_accounts_(general)_001": "a88bbe470bf5fde5",
+    "doc_bank_accounts_bank_accounts_(general)_002": "4d717088104f0431",
+    "doc_bank_accounts_bank_accounts_(general)_003": "35127a020f003810",
+    "doc_bank_accounts_bank_accounts_(general)_004": "c40b9f9f47c02f89",
+    "doc_bank_accounts_bank_accounts_(general)_005": "e165a1a68fac7661",
+    "doc_bank_accounts_bank_accounts_(general)_006": "4a4384f550b7ebc9",
+    "doc_bank_accounts_bank_accounts_(general)_007": "7855bd195a10c6dc",
+    "doc_bank_accounts_bank_accounts_(general)_008": "7d8d78438587ebe6",
+    "doc_bank_accounts_bank_accounts_(general)_009": "15adde90a975d50a",
+    "doc_bank_accounts_bank_accounts_(general)_010": "f28ccbbf6846a9dd",
+    "doc_bank_accounts_bank_accounts_(general)_011": "b85ccf099c52d572",
+    "doc_bank_accounts_bank_accounts_(general)_017": "153d07314e3d5b5d",
+    "doc_bank_accounts_bank_accounts_(general)_018": "bd73ec2a03e8e44d",
+    "doc_bank_accounts_bank_accounts_(general)_023": "6c2eb8f899b3dbda",
+    "doc_bank_accounts_bank_accounts_(general)_024": "bc231aac59f6ec25",
+    "doc_bank_accounts_bank_accounts_(general)_025": "211d0a2765bb6751",
+    "doc_bank_accounts_bank_accounts_(general)_026": "ccfdb0deef359e95",
+    "doc_bank_accounts_bank_accounts_(general)_027": "f7d4ee2200776169",
+    "doc_bank_accounts_bank_accounts_(general)_028": "cffb350f667f2992",
+    "doc_bank_accounts_bank_accounts_(general)_029": "63f41527e78a38a5",
+    "doc_bank_accounts_bank_accounts_(general)_030": "443187da1180660b",
+    "doc_bank_accounts_bank_accounts_(general)_031": "6677622840df79c6",
+    "doc_bank_accounts_bank_accounts_(general)_032": "6f49a3f3a694a999",
+    "doc_bank_accounts_bank_accounts_(general)_033": "970045efe7389bb7",
+    "doc_bank_accounts_bank_accounts_(general)_034": "b0be0fad2c56893c",
+    "doc_bank_accounts_bank_accounts_(general)_035": "ffbc7ecf935d1202",
+    "doc_bank_accounts_bank_accounts_(general)_039": "26540f61232f1de3",
+    "doc_bank_accounts_bank_accounts_(general)_040": "95cfe9b8a900b0bb",
+    "doc_bank_accounts_bank_accounts_(general)_041": "c98d538c210c2400",
+    "doc_bank_accounts_bank_accounts_(general)_043": "b4c17295f5dbd233",
+    "doc_bank_accounts_bank_accounts_(general)_044": "78bf88940c9ac47d",
+    "doc_credit_cards_credit_card_account_logistics_001": "5a3c66a129cb3670",
+    "doc_credit_cards_credit_card_account_logistics_002": "6a5991c28c831f23",
+    "doc_credit_cards_credit_card_account_logistics_003": "10cd1a4208ab35d2",
+    "doc_credit_cards_credit_card_account_logistics_005": "12ae63d417a3e67d",
+    "doc_credit_cards_credit_card_account_logistics_006": "bf2bad0cec5c2c1c",
+    "doc_credit_cards_credit_card_account_logistics_007": "fa996a2dd9c5add8",
+    "doc_credit_cards_credit_card_account_logistics_009": "8d5dcfebd774ff35",
+    "doc_credit_cards_credit_card_replacements_001": "0b79fc26707ac8cc",
+    "doc_credit_cards_credit_card_replacements_002": "28d4db96a1bbe85a",
+    "doc_credit_cards_credit_card_replacements_004": "9eb3e90e010a4654",
+    "doc_credit_cards_credit_card_replacements_005": "fc6cb41c37815f7d",
+    "doc_credit_cards_credit_cards_(general)_002": "a74f5ca61eca00f5",
+    "doc_credit_cards_credit_cards_(general)_003": "75227139324ccabb",
+    "doc_credit_cards_credit_cards_(general)_004": "2fcdea51ed24ee01",
+    "doc_credit_cards_credit_cards_(general)_006": "72e0f00157ba6851",
+    "doc_credit_cards_credit_cards_(general)_007": "4a37a2ef32fecd85",
+    "doc_credit_cards_credit_cards_(general)_009": "0eae80a1cf9e67b1",
+    "doc_credit_cards_credit_cards_(general)_010": "bbf27ddbb45cf06f",
+    "doc_credit_cards_credit_cards_(general)_011": "50500f8525d22ed0",
+    "doc_credit_cards_credit_cards_(general)_012": "8a45e002c136df1c",
+    "doc_credit_cards_credit_cards_(general)_013": "70a14db843c218f5",
+    "doc_credit_cards_credit_cards_(general)_014": "de041e882e9d6ae9",
+    "doc_credit_cards_credit_cards_(general)_015": "d28eb7734c757573",
+    "doc_credit_cards_credit_cards_(general)_016": "c5d5c7845dbff80f",
+    "doc_credit_cards_credit_cards_(general)_017": "bcd0d780babba52d"
+  }
+}
