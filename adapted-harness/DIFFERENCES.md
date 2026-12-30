@@ -40,24 +40,38 @@ The baseline agent and its prompt are unchanged. The new agent comes in four ver
 | `on_demand_review_agent` | ✓ | ✓ | ✓ | |
 | `on_demand_verified_agent` (default in `run.sh`) | ✓ | ✓ | ✓ | ✓ |
 
-## Results so far (DEV, targeted reruns)
+## Results: full DEV run (24 tasks, one run each)
 
-"Verification" means the code checks and model reviews. We added it after the on-demand rules, so some tasks have only been run without it.
+New agent: `on_demand_verified_agent`, with every check on, at commit `769bc98`, run on 2026-12-30. Results and readable traces are in [results/dev-sonnet55-on-demand-verified](results/dev-sonnet55-on-demand-verified/traces/index.md); the baseline's are in [baseline/dev-sonnet55-terminal](baseline/dev-sonnet55-terminal/traces/index.md). Both folders contain expected answers, so they must never become agent input.
 
-| Task | Baseline setup | New agent, **before** verification | New agent, **with** verification | What we saw |
-|---|---|---|---|---|
-| 081, stolen wallet | ❌ 0 of 2 | not run | ✅ 1 of 1 | Now transfers on the 4th request, as the policy says; the baseline did so on the 3rd |
-| 099, refer a friend's business | ❌ 0 of 1 | ✅ 1 of 1 | ✅ 1 of 1 | Now does the account look-up the baseline skipped |
-| 014, letter about an offer | 2 of 4 | ✅ 1 of 1 | not run | Refused a transfer once, then made it with the right reason code. The baseline is unstable here, so one pass proves little |
-| 026, wrong cashback | ❌ 0 of 2 | 🟡 0 of 2 | not run | Now finds the tool it missed. One run failed only because of the wrong answer key |
-| 078, lost wallet | ❌ 0 of 1 | ❌ 0 of 1 | **not run** | Ends with the right cards closed or frozen. The key also wants two cards frozen and unfrozen first |
-| 087, three declined cards | ❌ 0 of 1 | not run | ❌ 0 of 1 | Transfers a fraud case, which document 039 supports. The key wants a dispute filed instead |
+| | Baseline | New agent |
+|---|---|---|
+| All 24 tasks | 11 (46%) | **13 (54%)** |
+| Without the 4 tasks whose answer key is wrong | 11 of 20 (55%) | **13 of 20 (65%)** |
+| Cost of the run | $49.92 | $52.90 |
 
-- **Now passing:** 081, 099 and 014.
-- **Still failing:** 087 fails even with verification. 078 failed before verification existed, so we don't yet know whether verification helps it.
-- **Not tried with the new agent:** the other 7 baseline failures (015, 066, 070, 071, 082, 083, 084) and the 11 tasks the baseline passes.
+**What changed**
 
-These are one or two runs per task, so they are early signs, not a score. The new setup also gives the agent a writable workspace, while the baseline's is read-only. "Before verification" is `on_demand_agent`; "with verification" is `on_demand_verified_agent`.
+| Task | Baseline | New agent | What we saw |
+|---|---|---|---|
+| 014, letter about an offer | ❌ | ✅ | The baseline setup also passes this one sometimes (2 of 4 runs) |
+| 078, lost wallet | ❌ | ✅ | Failed earlier without verification, passes with it. One run each |
+| 081, stolen wallet | ❌ | ✅ | Also passed in an earlier run with verification: 2 of 2 |
+| 099, refer a friend's business | ❌ | ✅ | Also passed in an earlier run with verification: 2 of 2 |
+| 048, closing four cards | ✅ | ❌ | Closed one extra card. The agent asked again about it, and this time the customer said to close it |
+| 075, lowest ATM fees abroad | ✅ | ❌ | Agent mistake: picked Purple without mentioning a $2.50 fee that was in its search results |
+
+- **Passed both times (9):** 016, 018, 024, 028, 057, 072, 074, 098, 101.
+- **Failed both times (9):**
+
+| Task | Why it still fails |
+|---|---|
+| 026, 082, 083, 084 | The answer key is wrong. In 083 the agent also froze a card without asking the customer |
+| 070, 071 | Questionable key: it wants an account for companies under 4 years old, but the customer doesn't know the company's age. In 071 the agent also switched savings account without explaining why |
+| 066, 087 | Debatable. 066: no credit card application, and a different closure reason. 087: hands a fraud case to a human (2 of 2 runs), while the key wants a dispute filed |
+| 015 | Agent mistake: asked for identity checks before giving a referral link, although none are needed. Our note saying so loads only when the tool is about to be used |
+
+**How far to trust this:** a lead of 2 tasks with one run per task could be chance. The new setup also gives the agent a writable workspace, while the baseline's is read-only, so the gain may not come only from our rules and checks.
 
 ## Can we trust the grader?
 
@@ -66,7 +80,7 @@ These are one or two runs per task, so they are early signs, not a score. The ne
 
 ## Still open
 
-1. **Run DEV in full (24 tasks) with verification on.** This gives the first real score, shows whether most of the failed tasks improve, and checks that we broke none of the 11 tasks the baseline passes.
+1. **Repeat the 6 tasks that changed** (014, 048, 075, 078, 081, 099), a few runs each, to see which gains and losses are real.
 2. **Run the evaluation set in full (TEST, 37 tasks).** Once, with everything frozen first.
 3. **Knowledge stacking in the state.** Today every message and tool result is appended and sent again each turn, so the state only grows. The idea is to change the skeleton: a fixed template with slots (customer, open requests, rules in use, actions done) that we update instead of append to.
 4. **A checker for the grader.** Check that it works properly. Example: in 026 the key expects 1,500 points, but the bank's rounding rule gives 1,499.
