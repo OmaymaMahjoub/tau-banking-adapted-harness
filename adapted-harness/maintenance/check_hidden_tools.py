@@ -2,6 +2,7 @@
 
 Finds every hidden tool the knowledge base names, and reports:
 * tools missing from (or no longer needed in) the two prompt components;
+* tools with no risk level in ``tool_risk.json`` (the agent treats them as high);
 * source documents that changed since the cards were last reviewed.
 
 It reads only the knowledge base and the prompt components, never the tasks.
@@ -18,6 +19,7 @@ from pathlib import Path
 
 DOMAIN = Path(__file__).parents[2] / "data/tau2/domains/banking_knowledge"
 COMPONENTS = DOMAIN / "prompts/components"
+RISK = DOMAIN / "tool_risk.json"
 REVIEWED = Path(__file__).with_name("hidden_tools_sources.json")
 
 # Hidden tools end in four digits, except these two customer tools.
@@ -49,6 +51,9 @@ def main() -> int:
         for tool in set(TOOL.findall(content)) - NOT_AVAILABLE:
             tools.setdefault(tool, []).append(doc)
     listed = set(TOOL.findall(names_text))
+    risk = json.loads(RISK.read_text())
+    rated = {name for name in risk if TOOL.fullmatch(name)}
+    required = {name for entry in risk.values() for name in entry.get("lookups", [])}
     headings = " ".join(re.findall(r"^### (.+)$", details_text, re.MULTILINE))
     carded = set(TOOL.findall(headings))
     cited = {
@@ -58,8 +63,13 @@ def main() -> int:
 
     problems = [f"not in the names list: {t}" for t in tools.keys() - listed]
     problems += [f"no details card: {t}" for t in tools.keys() - carded]
+    problems += [f"no risk level: {t}" for t in tools.keys() - rated]
     problems += [
-        f"no longer in the documents: {t}" for t in (listed | carded) - tools.keys()
+        f"required look-up has no risk level: {t}" for t in required - risk.keys()
+    ]
+    problems += [
+        f"no longer in the documents: {t}"
+        for t in (listed | carded | rated) - tools.keys()
     ]
     problems += [f"cited document missing: {d}" for d in cited - docs.keys()]
 

@@ -35,7 +35,7 @@ Requirements: **sandbox-runtime** for `shell`, and an embedding API for dense se
 | `terminal_use` | `shell` | `sandbox-runtime` (see below) |
 | `terminal_use_write` | `shell` | `sandbox-runtime` (see below) |
 | `terminal_use_write_human_transfer` | `shell` | `sandbox-runtime` (see below); use with `--agent on_demand_agent` |
-| `terminal_use_write_on_demand` | `shell` | `sandbox-runtime` (see below); use with `--agent on_demand_agent` |
+| `terminal_use_write_on_demand` | `shell` | `sandbox-runtime` (see below); use with `--agent on_demand_agent`, or a variant with verification: `on_demand_checks_agent`, `on_demand_review_agent` or `on_demand_verified_agent` |
 | `alltools` | `KB_search_bm25`, `KB_search_dense`, `shell` | BM25 offline + OpenAI dense embeddings + sandbox-runtime |
 | `alltools-qwen` | `KB_search_bm25`, `KB_search_dense`, `shell` | BM25 offline + Qwen dense embeddings + sandbox-runtime |
 

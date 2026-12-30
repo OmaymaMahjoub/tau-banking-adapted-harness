@@ -53,6 +53,7 @@ logger_py = logging.getLogger(__name__)
 
 PROMPTS_DIR = DATA_DIR / "tau2" / "domains" / "banking_knowledge" / "prompts"
 COMPONENTS_DIR = PROMPTS_DIR / "components"
+TOOL_RISK_PATH = PROMPTS_DIR.parent / "tool_risk.json"
 
 # Default variant used when no explicit retrieval_variant is provided.
 DEFAULT_RETRIEVAL_VARIANT = "alltools"
