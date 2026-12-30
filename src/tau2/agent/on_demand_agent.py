@@ -3,7 +3,8 @@
 Two files of the banking_knowledge domain stay out of the prompt at first:
 
 * ``prompts/components/human_transfer.md``, the human-transfer rules. Loaded when
-  a customer message asks for a human, or the agent drafts a transfer.
+  a customer message asks for a human, or the agent drafts a transfer or a reply
+  that offers, refuses or mentions one.
 * ``prompts/components/hidden_tool_details.md``, one card per hidden
   (discoverable) tool. A card is loaded when the agent unlocks the tool, or drafts
   a call to it or gives it to the customer.
@@ -58,8 +59,8 @@ HIDDEN_TOOL_ARGUMENT = {
 }
 
 _HUMAN = (
-    r"(?:humans?|(?:real|live|actual) (?:person|agent|human)|representative"
-    r"|supervisor|(?<!account )manager|specialist|someone)"
+    r"(?:humans?|(?:(?:real|live|actual|different|another) )?(?:person|agent)"
+    r"|representative|supervisor|(?<!account )manager|specialist|someone|somebody)"
 )
 # Deliberately broad: a false match only shows the rules early, whereas a miss
 # leaves the agent without them.
@@ -71,10 +72,26 @@ HUMAN_REQUEST_PATTERN = re.compile(
             r"\b(?:speak|talk|chat) (?:to|with)\b[^.?!\n]{0,30}\b" + _HUMAN + r"\b",
             r"\b(?:connect|get|put|pass|send) me\b[^.?!\n]{0,30}\b" + _HUMAN + r"\b",
             r"\b(?:want|need|get|have) (?:a|an|your|the) "
-            r"(?:human|supervisor|manager|representative|real person|live agent)\b",
+            r"(?:human|supervisor|manager|representative|(?:real |actual )?person"
+            r"|live agent)\b",
+            r"\b(?:want|need) (?:someone|somebody) (?:who|that|to)\b",
             r"\b(?:human|live) (?:agent|representative|specialist|being)\b",
             r"\bescalate (?:this|it|me|my)\b",
             r"\bsomeone else (?:needs to|has to|should|can|who)\b",
+        ]
+    ),
+    re.IGNORECASE,
+)
+
+# Replies about handing the customer over, whether offering, refusing or promising it.
+TRANSFER_REPLY_PATTERN = re.compile(
+    "|".join(
+        [
+            r"\b(?:transfer|escalat|connect|refer|hand)\w* (?:you|this|your "
+            r"(?:case|request|issue))\b[^.?!\n]{0,30}\b(?:to|with|over)\b",
+            r"\btransfer(?:red|ring)? you\b",
+            r"\b(?:human|live) (?:agent|representative|specialist)\b",
+            r"\b(?:supervisor|security team)\b",
         ]
     ),
     re.IGNORECASE,
@@ -140,6 +157,14 @@ def asks_for_human(text: Optional[str]) -> bool:
 def is_transfer(message: AssistantMessage) -> bool:
     """Whether an assistant message calls the human-transfer tool."""
     return any(call.name == TRANSFER_TOOL_NAME for call in message.tool_calls or [])
+
+
+def discusses_transfer(message: AssistantMessage) -> bool:
+    """Whether a reply offers, refuses or mentions a transfer to a human."""
+    if message.tool_calls or not message.content:
+        return False
+    text = re.sub(r"[*_`]", "", message.content.replace("’", "'"))
+    return bool(TRANSFER_REPLY_PATTERN.search(text))
 
 
 def hidden_tools_used(message: AssistantMessage, unlock: bool) -> list[str]:
@@ -235,7 +260,9 @@ class OnDemandAgent(LLMAgent[OnDemandAgentState]):
             if isinstance(message, UserMessage):
                 self._count_human_request(message, state)
             elif isinstance(message, AssistantMessage):
-                state.transfer_rules_loaded |= is_transfer(message)
+                state.transfer_rules_loaded |= is_transfer(
+                    message
+                ) or discusses_transfer(message)
                 for unlock in (True, False):
                     self._load_cards(hidden_tools_used(message, unlock), state)
         return state
@@ -264,9 +291,12 @@ class OnDemandAgent(LLMAgent[OnDemandAgentState]):
     ) -> list[str]:
         """Load what a draft needed but had not seen. Returns the held actions."""
         actions = []
-        if is_transfer(draft) and not state.transfer_rules_loaded:
-            state.transfer_rules_loaded = True
-            actions.append("transfer the customer")
+        if not state.transfer_rules_loaded:
+            if is_transfer(draft):
+                actions.append("transfer the customer")
+            elif discusses_transfer(draft):
+                actions.append("tell the customer about a transfer to a human")
+            state.transfer_rules_loaded = bool(actions)
         for name in self._load_cards(hidden_tools_used(draft, unlock=False), state):
             actions.append(f"use `{name}`")
         return actions
