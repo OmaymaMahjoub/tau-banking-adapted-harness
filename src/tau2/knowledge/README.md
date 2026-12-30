@@ -34,6 +34,7 @@ Requirements: **sandbox-runtime** for `shell`, and an embedding API for dense se
 | `qwen_embeddings` | `KB_search` | `OPENROUTER_API_KEY` |
 | `terminal_use` | `shell` | `sandbox-runtime` (see below) |
 | `terminal_use_write` | `shell` | `sandbox-runtime` (see below) |
+| `terminal_use_write_human_transfer` | `shell` | `sandbox-runtime` (see below); use with `--agent transfer_rules_agent` |
 | `alltools` | `KB_search_bm25`, `KB_search_dense`, `shell` | BM25 offline + OpenAI dense embeddings + sandbox-runtime |
 | `alltools-qwen` | `KB_search_bm25`, `KB_search_dense`, `shell` | BM25 offline + Qwen dense embeddings + sandbox-runtime |
 

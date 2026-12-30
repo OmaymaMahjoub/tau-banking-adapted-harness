@@ -585,6 +585,14 @@ RETRIEVAL_VARIANTS: Dict[str, RetrievalVariant] = {
         build_prompt=standard_prompt,
         shell=ShellSpec(allow_writes=True),
     ),
+    # Same as terminal_use_write, plus a prompt section announcing the transfer
+    # rules that the ``transfer_rules_agent`` loads on demand.
+    "terminal_use_write_human_transfer": RetrievalVariant(
+        name="terminal_use_write_human_transfer",
+        prompt_template=PROMPTS_DIR / "agentic_search_write_human_transfer.md",
+        build_prompt=standard_prompt,
+        shell=ShellSpec(allow_writes=True),
+    ),
     "alltools": all_tools_variant(
         "alltools",
         embedder_type="openai",
